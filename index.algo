@@ -1,0 +1,88 @@
+/* Problem One */
+ALGORITHM SumDistinct
+VAR
+    A : ARRAY[0..N-1] OF INTEGER
+    B : ARRAY[0..M-1] OF INTEGER
+    i, j, sum : INTEGER
+    found : BOOLEAN
+BEGIN
+    sum := 0
+
+    // check elements of A not in B
+    FOR i := 0 TO N-1 DO
+        found := FALSE
+        FOR j := 0 TO M-1 DO
+            IF A[i] = B[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + A[i]
+        END_IF
+    END_FOR
+
+
+    // check elements of B not in A
+    FOR i := 0 TO M-1 DO
+        found := FALSE
+        FOR j := 0 TO N-1 DO
+            IF B[i] = A[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + B[i]
+        END_IF
+    END_FOR
+
+    Write(sum)
+END
+
+
+
+/* Problem Two */
+
+PROCEDURE dot_product(v1, v2 : ARRAY OF INTEGER; n : INTEGER; VAR ps : INTEGER)
+VAR i : INTEGER
+BEGIN
+    ps := 0
+    FOR i := 0 TO n-1 DO
+        ps := ps + v1[i] * v2[i]
+    END_FOR
+END
+
+
+
+ALGORITHM OrthogonalTest
+VAR
+    n, k, ps : INTEGER
+    v1, v2 : ARRAY[0..100] OF INTEGER
+BEGIN
+    Read(k)   // number of vector pairs
+
+    FOR pair := 1 TO k DO
+
+        Read(n)
+
+        // read vectors
+        FOR i := 0 TO n-1 DO
+            Read(v1[i])
+        END_FOR
+
+        FOR i := 0 TO n-1 DO
+            Read(v2[i])
+        END_FOR
+
+        // call procedure
+        dot_product(v1, v2, n, ps)
+
+        IF ps = 0 THEN
+            Write("Orthogonal")
+        ELSE
+            Write("Not Orthogonal")
+        END_IF
+
+    END_FOR
+END
